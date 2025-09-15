@@ -10,6 +10,11 @@ interface BibleVerse {
   translation: string;
 }
 
+interface BibleVerseData {
+  verse: number;
+  text: string;
+}
+
 interface BibleBook {
   name: string;
   chapters: number;
@@ -406,7 +411,7 @@ export default function BibleVerseFinder() {
 
     try {
       let url: string;
-      let isChapterRequest = !verse.trim();
+      const isChapterRequest = !verse.trim();
 
       if (isChapterRequest) {
         // Fetch entire chapter if verse is empty
@@ -433,7 +438,7 @@ export default function BibleVerseFinder() {
         let fullText = "";
 
         if (data.verses && Array.isArray(data.verses)) {
-          data.verses.forEach((verse: any) => {
+          data.verses.forEach((verse: BibleVerseData) => {
             fullText += `${verse.verse} ${verse.text}\n\n`;
           });
         } else {
